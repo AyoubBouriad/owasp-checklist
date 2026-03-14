@@ -1,0 +1,48 @@
+<div class="results-container">
+    <div class="header-banner">
+        <div class="header-content">
+            <button mat-icon-button class="back-btn" (click)="goBack()" aria-label="Retour à la checklist">
+                <mat-icon>arrow_back</mat-icon>
+            </button>
+            <div class="titles">
+                <h1>Rapport de Conformité</h1>
+                <p>Analyse de sécurité ASVS et recommandations</p>
+            </div>
+        </div>
+    </div>
+
+    <mat-card class="results-card">
+        <mat-card-header>
+            <div mat-card-avatar class="score-avatar" [class.excellent]="score() >= 80"
+                [class.good]="score() >= 50 && score() < 80" [class.poor]="score() < 50">
+                {{ score() }}%
+            </div>
+            <mat-card-title>Recommandations de Sécurité</mat-card-title>
+            <mat-card-subtitle>Basé sur vos contrôles non implémentés</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content class="results-content">
+            <div *ngIf="loading()" class="loading-state">
+                <mat-spinner diameter="40"></mat-spinner>
+                <p>Génération de l'analyse en cours...</p>
+            </div>
+
+            <mat-list *ngIf="!loading()">
+                <mat-list-item *ngFor="let rec of recommendations()">
+                    <mat-icon matListItemIcon class="rec-icon">verified_user</mat-icon>
+                    <div matListItemTitle class="rec-text">{{ rec }}</div>
+                </mat-list-item>
+            </mat-list>
+
+            <div *ngIf="!loading() && recommendations().length === 0" class="no-recs">
+                <mat-icon>task_alt</mat-icon>
+                <p>Félicitations ! Tous les contrôles ont été validés.</p>
+            </div>
+
+        </mat-card-content>
+
+        <mat-card-actions align="end" class="actions">
+            <button mat-button color="primary" (click)="goBack()">Retourner à la checklist</button>
+        </mat-card-actions>
+    </mat-card>
+</div>

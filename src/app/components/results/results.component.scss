@@ -1,0 +1,129 @@
+.results-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Roboto', 'Helvetica Neue', sans-serif;
+}
+
+.header-banner {
+    background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 20px 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+
+    .header-content {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+
+        .back-btn {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+
+            &:hover {
+                background: rgba(255, 255, 255, 0.2);
+            }
+        }
+
+        .titles {
+            h1 {
+                margin: 0;
+                font-size: 24px;
+                font-weight: 500;
+            }
+
+            p {
+                margin: 5px 0 0 0;
+                opacity: 0.85;
+            }
+        }
+    }
+}
+
+.results-card {
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+
+    .score-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        color: white;
+        font-size: 14px;
+        border-radius: 50%;
+
+        &.poor {
+            background-color: #f44336;
+        }
+
+        &.good {
+            background-color: #ff9800;
+        }
+
+        &.excellent {
+            background-color: #4caf50;
+        }
+    }
+
+    mat-card-title {
+        font-size: 20px;
+        color: #333;
+        padding-top: 4px;
+    }
+}
+
+.results-content {
+    padding: 20px 0;
+    min-height: 200px;
+
+    .loading-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 0;
+        color: #666;
+
+        p {
+            margin-top: 20px;
+            font-weight: 500;
+        }
+    }
+
+    .rec-icon {
+        color: #1976d2;
+    }
+
+    .rec-text {
+        white-space: normal !important;
+        line-height: 1.5;
+        margin-bottom: 8px;
+        font-size: 15px;
+        color: #424242;
+    }
+}
+
+.no-recs {
+    text-align: center;
+    padding: 40px;
+    color: #4caf50;
+
+    mat-icon {
+        font-size: 48px;
+        height: 48px;
+        width: 48px;
+        margin-bottom: 16px;
+    }
+
+    p {
+        font-size: 18px;
+        font-weight: 500;
+    }
+}
+
+.actions {
+    padding: 16px;
+}
